@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="choosing('heads')">heads</button>
+    <button onclick="choosing('tails')">tails</button>
+    <p class="hehe"></p>
+
+    <script>
+        const paraToChange = document.querySelector('.hehe');
+        function choosing(result) {
+            paraToChange.innerText = `You chose: ${result}`;
+        }
+    </script>
+</body>
+</html>

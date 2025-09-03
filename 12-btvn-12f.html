@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="addCart()">Add to cart</button>
+    <p class="text"></p>
+    <script>
+        let clock; 
+        function addCart(){
+            clearTimeout(clock);
+            const para = document.querySelector('.text');
+            para.innerText = "Added!"
+            clock = setTimeout(() => removeText(para), 2000);
+        }
+        function removeText(para){
+                para.innerText = "";   
+        }
+    </script>
+</body>
+</html>

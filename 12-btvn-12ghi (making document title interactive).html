@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Chicken Nugget</title>
+</head>
+<body>
+    <button onclick="updateTitle('add')">Add</button>
+    <button onclick="updateTitle('remove')">Remove</button>
+    <script>
+        let clock;
+        let noti = 0;
+        function updateTitle(request){
+            if(request === 'add') noti++;
+            else if (request === 'remove')
+                if(noti > 0) noti--;
+            
+            if(noti>0){
+                document.title = `(${noti}) New messages`;
+            } else {
+                document.title = "App Chicken Nugget";
+            }
+        }
+        function returnTitle(){
+            document.title = "App Chicken Nugget";
+        }
+        window.addEventListener('load', () => {
+            setInterval(() => returnTitle(), 1000);
+            setInterval(() => updateTitle(), 2000);
+        });
+    </script>
+</body>
+</html>

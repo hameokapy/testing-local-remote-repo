@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="css/11-todolist.css">
+</head>
+<body>
+    <p>
+        Todo List Practice 1
+        <div class="todo-input-grid">
+            <input class="js-name-input name-input" type="text" placeholder="Todo name" onkeydown="if(event.key === 'Enter') addTodo()">
+            <input type="date" class="js-date-input date-input" onkeydown="if(event.key === 'Enter') addTodo()">
+            <button onclick="addTodo()" class="add-btn-input">Add</button>
+        </div>
+    </p>
+    <div class="todoList todo-grid"></div>
+    <script src="scripts/11-todolist.js">        
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head></head>
+  <body>
+    <button onclick="playGame('head')">Head</button>
+    <button onclick="playGame('tail')">Tail</button>
+    <button onclick="
+        localStorage.removeItem('win');
+        localStorage.removeItem('lose');
+        win=0; lose=0;
+        console.log(`Wins: ${win}. Loses: ${lose}`);
+    ">Reset score</button>
+    <script>   
+        let win= JSON.parse(localStorage.getItem('win')) || 0, lose= JSON.parse(localStorage.getItem('lose')) || 0;     
+        function playGame(guess) {            
+            const randomNumber = Math.random();
+            const result = randomNumber < 0.5 ? 'head' : 'tail';
+            console.log(guess === result ? 'You win!' : 'You lose!');
+            if(guess === result) win++;
+            else lose++;
+            console.log(`Wins: ${win}. Loses: ${lose}`);
+            localStorage.setItem('win', JSON.stringify(win));
+            localStorage.setItem('lose', JSON.stringify(lose));
+        }
+    </script>
+  </body>
+</html>
