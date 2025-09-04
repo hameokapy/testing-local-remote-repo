@@ -70,7 +70,7 @@ products.forEach((product) => {
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart">
+          <div class="added-to-cart js-added-to-cart-${product.id}">
             <img src="images/icons/checkmark.png">
             Added
           </div>
@@ -83,32 +83,40 @@ products.forEach((product) => {
 });
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
+let messageClock;
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     button.addEventListener('click', () => {
-        const productId = button.dataset.productId;
+        const {productId} = button.dataset;
         const productQuantity = Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
-
+        
         let matchingItem;
         cart.forEach((item) => {
             if(productId === item.productId)
                 matchingItem = item; //item la object, nen la luu reference
         })
-
+        
         if(matchingItem){
-            matchingItem.quantity += productQuantity;
+            matchingItem.productQuantity += productQuantity;
         } else {
             cart.push({
-                productId: productId,
-                quantity: productQuantity
+                productId,
+                productQuantity
             });
         }
         console.log(cart);
 
         let cartQuantity = 0;
         cart.forEach((item) => {
-            cartQuantity += item.quantity;
+            cartQuantity += item.productQuantity;
         });
         document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
-
+        
+        // cách này để tách biệt logic CSS và JS, chứ ko dùng
+        // trực tiếp ntn: document.querySelector(`.js-added-to-cart-${productId}`).style.opacity=1;
+        const message = document.querySelector(`.js-added-to-cart-${productId}`);
+        message.classList.add('added-to-cart-visible');
+        
+        clearTimeout(messageClock);
+        messageClock = setTimeout(() => message.classList.remove('added-to-cart-visible'), 2000);
     });
 });
