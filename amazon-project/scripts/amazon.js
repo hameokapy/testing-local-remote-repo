@@ -3,7 +3,7 @@ import {cart} from '../data/cart.js';
 // import {cart as myCart} from '../data/cart.js'; //rename cart thành myCart: 1st benefit
 //2nd benefit: not need to worry about order of script file in amazon.html
 import {products} from '../data/products.js';
-
+  
 let productsHTML = "";
 products.forEach((product) => {
     productsHTML += `
