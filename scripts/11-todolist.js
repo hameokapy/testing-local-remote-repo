@@ -5,7 +5,7 @@ const todoArr = [{
         name: "play with cat",
         dueDate: '2022-12-21'  
     }
-];    
+];   //hoho 
 const todoList = document.querySelector(".todoList"); 
 var currentIndex=0;
 function addTodo() {
